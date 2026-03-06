@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Countdown Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Event Countdown Tracker</h1>
+    <div class="actions">
+      <button id="theme-toggle">🌙</button>
+      <button id="clear-all">Clear All</button>
+    </div>
+  </header>
+
+  <section id="form-section">
+    <input type="text" id="event-name" placeholder="Event Name">
+    <input type="text" id="event-location" placeholder="📍 Location (e.g., Zoom, Office)">
+    <select id="event-category">
+      <option value="birthday">🎂 Birthday</option>
+      <option value="exam">📚 Exam</option>
+      <option value="meeting">📅 Meeting</option>
+      <option value="holiday">🏝️ Holiday</option>
+      <option value="project">🚀 Project Deadline</option>
+      <option value="workout">💪 Workout Session</option>
+      <option value="other">✏️ Custom</option>
+    </select>
+    <input type="datetime-local" id="event-date">
+    <button id="add-btn">Add Event</button>
+  </section>
+
+  <section id="next-event">
+    <h2>Next Upcoming Event</h2>
+    <div id="next-event-card">No upcoming events</div>
+  </section>
+
+  <main>
+    <section id="upcoming-section">
+      <h2>Upcoming Events</h2>
+      <div id="event-list"></div>
+    </section>
+
+    <section id="completed-section">
+      <h2>Completed Event Timers</h2>
+      <div id="completed-list"></div>
+    </section>
+  </main>
+  <div id="alert-popup" class="hidden">
+    <div class="popup-content">
+      <h3 id="alert-title">Event Completed!</h3>
+      <p id="alert-msg"></p>
+      <button id="alert-ok">OK</button>
+    </div>
+  </div>
+  <div id="edit-modal" class="hidden">
+    <div class="popup-content">
+        <h3>Edit Event</h3>
+        <input type="text" id="edit-name" placeholder="Event Name">
+        <input type="text" id="edit-location" placeholder="Location">
+        <select id="edit-category">
+            <option value="birthday">🎂 Birthday</option>
+            <option value="exam">📚 Exam</option>
+            <option value="meeting">📅 Meeting</option>
+            <option value="holiday">🏝️ Holiday</option>
+            <option value="project">🚀 Project Deadline</option>
+            <option value="workout">💪 Workout Session</option>
+            <option value="other">✏️ Custom</option>
+        </select>
+        <input type="datetime-local" id="edit-date">
+        <div class="modal-btn-group">
+            <button id="edit-save" class="btn edit">Save Changes</button>
+            <button id="edit-cancel" class="btn delete">Cancel</button>
+        </div>
+    </div>
+  </div>
+
+  <audio id="alert-sound" src="alert.mp3" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
